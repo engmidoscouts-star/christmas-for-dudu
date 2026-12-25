@@ -1,692 +1,679 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Merry Christmas, Dudu</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Great Vibes, Playfair Display, & Poppins -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            script: ['Great Vibes', 'cursive'],
-            serif: ['Playfair Display', 'serif'],
-            sans: ['Poppins', 'sans-serif'],
-          },
-          colors: {
-            evergreen: {
-              950: '#04120e',
-              900: '#071c16',
-              800: '#0d2e24',
-              700: '#154436',
-            },
-            crimson: {
-              900: '#2d060e',
-              800: '#4f0c1a',
-              700: '#7a1228',
-              600: '#9e1b32',
-            },
-            gold: {
-              100: '#fef9c3',
-              200: '#fef08a',
-              300: '#fde047',
-              400: '#e5c158',
-              500: '#d4af37',
-              600: '#aa8822',
-            },
-            cream: '#fdfbf7',
-          }
-        }
-      }
-    }
-  </script>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, Dudu! 🎄❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
   <style>
-    /* Deep Evergreen & Midnight Holiday Background */
+    :root {
+      --bg-deep: #0b1912;
+      --bg-mid: #132a1e;
+      --crimson: #8f1d2c;
+      --crimson-bright: #b8293d;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --cream: #fdf8ee;
+      --card-bg: rgba(255, 250, 240, 0.06);
+      --border-gold: rgba(212, 175, 55, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background: radial-gradient(circle at 20% 15%, #4f0c1a 0%, #140b12 42%, #071c16 100%);
-      background-attachment: fixed;
-      color: #fdfbf7;
-      font-family: 'Poppins', sans-serif;
-      overflow-x: hidden;
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top, #1b3b2b 0%, var(--bg-deep) 70%);
+      color: var(--cream);
       min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.7;
     }
 
-    /* Glassmorphism Cards */
-    .glass-card {
-      background: rgba(255, 255, 255, 0.055);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-
-    /* Snow & Confetti Canvases */
-    #snow-canvas, #confetti-canvas {
+    /* Snow Canvas */
+    #snow-canvas {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-    }
-    #snow-canvas { z-index: 1; }
-    #confetti-canvas { z-index: 50; }
-
-    /* Twinkling Gold Lights */
-    .twinkle {
-      animation: twinkleAnim 2.4s infinite ease-in-out alternate;
-    }
-    @keyframes twinkleAnim {
-      0% { opacity: 0.3; transform: scale(0.85); }
-      100% { opacity: 1; transform: scale(1.18); filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.85)); }
+      z-index: 1;
     }
 
-    /* Gift Box Float & Shake */
-    .gift-float {
-      animation: floatAnim 3.2s ease-in-out infinite;
-    }
-    @keyframes floatAnim {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-12px) rotate(1.2deg); }
-    }
-    .gift-shake:hover {
-      animation: shakeAnim 0.45s ease-in-out infinite;
-    }
-    @keyframes shakeAnim {
-      0%, 100% { transform: rotate(0deg) scale(1.05); }
-      25% { transform: rotate(-4deg) scale(1.05); }
-      75% { transform: rotate(4deg) scale(1.05); }
+    /* Hero / Gift Reveal Screen */
+    #hero-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background: radial-gradient(circle at center, #1e3f2d 0%, #09130e 85%);
+      transition: opacity 0.9s ease, transform 0.9s ease;
     }
 
-    /* Smooth Section Reveal */
-    .fade-in-up {
+    #hero-screen.hidden {
       opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .fade-in-up.visible {
-      opacity: 1;
-      transform: translateY(0);
+      transform: scale(1.06);
+      pointer-events: none;
     }
 
-    /* Gold Gradient Text */
-    .gold-text {
-      background: linear-gradient(135deg, #fff6d6 0%, #e5c158 45%, #d4af37 72%, #fef08a 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .hero-tag {
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+      opacity: 0.9;
     }
 
-    /* Coupon Redeemed State & Checkmark Stamp */
-    .coupon-card {
-      transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    .hero-title {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(3rem, 9vw, 5.2rem);
+      color: var(--gold);
+      text-shadow: 0 4px 24px rgba(212, 175, 55, 0.35);
+      margin-bottom: 0.5rem;
     }
-    .coupon-card.redeemed {
-      border-color: rgba(212, 175, 55, 0.88);
-      background: rgba(212, 175, 55, 0.14);
-      transform: scale(0.985);
+
+    .hero-sub {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: clamp(1.05rem, 3vw, 1.35rem);
+      color: rgba(253, 248, 238, 0.85);
+      margin-bottom: 2.5rem;
     }
-    .stamp-badge {
+
+    /* Gift Box Button */
+    .gift-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      transition: transform 0.3s ease;
+    }
+
+    .gift-btn:hover {
+      transform: translateY(-6px) scale(1.04);
+    }
+
+    .gift-box {
+      position: relative;
+      width: 110px;
+      height: 100px;
+      background: linear-gradient(145deg, var(--crimson-bright), var(--crimson));
+      border-radius: 10px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(212, 175, 55, 0.25);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .gift-box::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 100%;
+      background: linear-gradient(to right, #b89122, var(--gold-light), #b89122);
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: -16px;
+      left: -6px;
+      width: 122px;
+      height: 26px;
+      background: linear-gradient(145deg, #c93247, var(--crimson));
+      border-radius: 6px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .gift-lid::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 100%;
+      background: linear-gradient(to right, #b89122, var(--gold-light), #b89122);
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -36px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56px;
+      height: 28px;
+    }
+
+    .gift-bow::before,
+    .gift-bow::after {
+      content: "";
+      position: absolute;
+      width: 28px;
+      height: 24px;
+      border: 5px solid var(--gold);
+      border-radius: 50% 50% 0 50%;
+      transform: rotate(-45deg);
+      left: 2px;
+      top: 2px;
+    }
+
+    .gift-bow::after {
+      left: auto;
+      right: 2px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(45deg);
+    }
+
+    .open-label {
+      background: linear-gradient(135deg, var(--gold), #b89122);
+      color: #0b1912;
+      font-weight: 600;
+      padding: 0.75rem 2rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Main Content */
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 5rem;
       opacity: 0;
-      transform: scale(1.65) rotate(-14deg);
-      transition: all 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: opacity 1s ease 0.4s;
     }
-    .coupon-card.redeemed .stamp-badge {
+
+    main.visible {
       opacity: 1;
-      transform: scale(1) rotate(-8deg);
-    }
-    .coupon-card.redeemed .check-icon {
-      animation: checkPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    }
-    @keyframes checkPop {
-      0% { transform: scale(0); }
-      70% { transform: scale(1.25); }
-      100% { transform: scale(1); }
     }
 
-    /* Sweet Note Animation */
-    @keyframes notePop {
-      0% { opacity: 0; transform: scale(0.92) translateY(10px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .note-pop {
-      animation: notePop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .header-banner {
+      text-align: center;
+      margin-bottom: 3.5rem;
     }
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #071c16; }
-    ::-webkit-scrollbar-thumb { background: #7a1228; border-radius: 99px; }
+    .header-banner .script {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(3rem, 8vw, 4.8rem);
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .header-banner p {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      color: rgba(253, 248, 238, 0.8);
+      margin-top: 0.6rem;
+      font-size: 1.1rem;
+    }
+
+    .section-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 2.5rem 2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.85rem;
+      color: var(--gold-light);
+      text-align: center;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: "✦";
+      display: block;
+      font-size: 1rem;
+      color: var(--gold);
+      margin-top: 0.4rem;
+    }
+
+    /* Love Letter */
+    .letter-text {
+      font-size: 1.05rem;
+      color: rgba(253, 248, 238, 0.92);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .letter-text p {
+      margin-bottom: 1.2rem;
+    }
+
+    .letter-sign {
+      font-family: "Great Vibes", cursive;
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-top: 1.8rem;
+      text-align: right;
+    }
+
+    /* Sweet Notes Generator */
+    .note-box {
+      background: rgba(11, 25, 18, 0.65);
+      border: 1px dashed var(--border-gold);
+      border-radius: 16px;
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    #love-note {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      transition: opacity 0.3s ease;
+    }
+
+    .btn-center {
+      text-align: center;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, var(--gold), #b89122);
+      color: #0b1912;
+      border: none;
+      padding: 0.85rem 2.2rem;
+      border-radius: 50px;
+      font-family: "Poppins", sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+    }
+
+    .gold-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.45);
+    }
+
+    .gold-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Coupons Grid */
+    .coupons-subtitle {
+      text-align: center;
+      font-size: 0.95rem;
+      color: rgba(253, 248, 238, 0.75);
+      margin-top: -0.8rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .coupons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .coupon {
+      background: linear-gradient(145deg, rgba(143, 29, 44, 0.45), rgba(19, 42, 30, 0.75));
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 1.5rem 1.2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .coupon:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .coupon-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .coupon h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      margin-bottom: 0.4rem;
+    }
+
+    .coupon p {
+      font-size: 0.85rem;
+      color: rgba(253, 248, 238, 0.8);
+      margin-bottom: 0.8rem;
+    }
+
+    .coupon-code {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .coupon.redeemed {
+      background: rgba(11, 25, 18, 0.82);
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.25);
+    }
+
+    .coupon.redeemed .coupon-code {
+      background: rgba(212, 175, 55, 0.9);
+      color: #0b1912;
+      font-weight: 600;
+    }
+
+    .confirm-wrapper {
+      margin-top: 2.2rem;
+      text-align: center;
+    }
+
+    #status-msg {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      min-height: 1.5rem;
+      color: var(--gold-light);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      color: rgba(253, 248, 238, 0.65);
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    @media (max-width: 600px) {
+      .section-card {
+        padding: 1.8rem 1.25rem;
+      }
+      .letter-sign {
+        text-align: center;
+      }
+    }
   </style>
 </head>
-<body class="relative selection:bg-gold-500/30 selection:text-gold-200">
-
-  <!-- Background Snow Canvas -->
+<body>
   <canvas id="snow-canvas"></canvas>
-  <!-- Celebration Confetti Canvas -->
-  <canvas id="confetti-canvas"></canvas>
 
-  <!-- Decorative Top Festive String Lights -->
-  <div class="fixed top-0 left-0 right-0 z-10 pointer-events-none overflow-hidden opacity-90">
-    <svg viewBox="0 0 1200 60" class="w-full h-12 md:h-16" preserveAspectRatio="none">
-      <path d="M0,10 Q150,48 300,14 T600,18 T900,14 T1200,12" fill="none" stroke="rgba(212,175,55,0.42)" stroke-width="2"/>
-      <circle cx="95" cy="27" r="4.5" fill="#fef08a" class="twinkle" style="animation-delay: 0.1s"/>
-      <circle cx="215" cy="28" r="4" fill="#fca5a5" class="twinkle" style="animation-delay: 0.7s"/>
-      <circle cx="345" cy="18" r="5" fill="#e5c158" class="twinkle" style="animation-delay: 0.3s"/>
-      <circle cx="485" cy="24" r="4" fill="#fef08a" class="twinkle" style="animation-delay: 1.2s"/>
-      <circle cx="625" cy="19" r="4.5" fill="#fca5a5" class="twinkle" style="animation-delay: 0.5s"/>
-      <circle cx="765" cy="26" r="5" fill="#e5c158" class="twinkle" style="animation-delay: 1.4s"/>
-      <circle cx="915" cy="16" r="4" fill="#fef08a" class="twinkle" style="animation-delay: 0.8s"/>
-      <circle cx="1070" cy="24" r="4.5" fill="#e5c158" class="twinkle" style="animation-delay: 0.2s"/>
-    </svg>
-  </div>
-
-  <!-- 1. HERO / GIFT BOX REVEAL SCREEN -->
-  <section id="hero-screen" class="relative z-20 min-h-screen flex flex-col items-center justify-center px-6 py-12 text-center transition-all duration-700">
-    <p class="uppercase tracking-[0.25em] text-xs sm:text-sm text-gold-300/85 mb-3">
-      A Special Holiday Surprise
-    </p>
-    <h1 class="font-script text-6xl sm:text-7xl md:text-8xl gold-text mb-4 drop-shadow-lg leading-tight">
-      Merry Christmas, Dudu!
-    </h1>
-    <p class="text-sm sm:text-base text-cream/80 max-w-md mb-10 leading-relaxed font-light">
-      I put together a little Christmas gift just for you. Tap the gift box below to unwrap your surprise.
-    </p>
-
-    <!-- Interactive Animated Gift Box -->
-    <button
-      id="open-gift-btn"
-      onclick="openGift()"
-      aria-label="Open your Christmas gift"
-      class="group relative focus:outline-none cursor-pointer gift-float gift-shake p-4 rounded-3xl"
-    >
-      <!-- Ambient Glow -->
-      <div class="absolute inset-0 bg-gold-500/20 blur-3xl rounded-full scale-110 group-hover:bg-gold-400/35 transition duration-500"></div>
-
-      <!-- Custom SVG Gift Box -->
-      <svg viewBox="0 0 200 200" class="relative w-44 h-44 sm:w-56 sm:h-56 drop-shadow-2xl">
-        <defs>
-          <linearGradient id="boxGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#9e1b32"/>
-            <stop offset="100%" stop-color="#4f0c1a"/>
-          </linearGradient>
-          <linearGradient id="lidGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#b8203c"/>
-            <stop offset="100%" stop-color="#7a1228"/>
-          </linearGradient>
-          <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fef08a"/>
-            <stop offset="50%" stop-color="#d4af37"/>
-            <stop offset="100%" stop-color="#aa8822"/>
-          </linearGradient>
-        </defs>
-        <!-- Shadow -->
-        <ellipse cx="100" cy="182" rx="68" ry="10" fill="rgba(0,0,0,0.45)"/>
-        <!-- Box Base -->
-        <rect x="38" y="88" width="124" height="90" rx="10" fill="url(#boxGrad)" stroke="rgba(212,175,55,0.45)" stroke-width="1.5"/>
-        <!-- Vertical Ribbon -->
-        <rect x="88" y="88" width="24" height="90" fill="url(#ribbonGrad)"/>
-        <!-- Horizontal Ribbon -->
-        <rect x="38" y="124" width="124" height="16" fill="url(#ribbonGrad)" opacity="0.92"/>
-        <!-- Lid -->
-        <rect x="30" y="64" width="140" height="28" rx="8" fill="url(#lidGrad)" stroke="rgba(212,175,55,0.55)" stroke-width="1.5"/>
-        <rect x="88" y="64" width="24" height="28" fill="url(#ribbonGrad)"/>
-        <!-- Bow -->
-        <path d="M100 64 C70 28, 38 40, 62 64 C75 68, 92 65, 100 64 Z" fill="url(#ribbonGrad)"/>
-        <path d="M100 64 C130 28, 162 40, 138 64 C125 68, 108 65, 100 64 Z" fill="url(#ribbonGrad)"/>
-        <circle cx="100" cy="64" r="9" fill="#fef08a" stroke="#aa8822" stroke-width="2"/>
-        <!-- Twinkling Sparkles -->
-        <circle cx="42" cy="45" r="3" fill="#fef08a" class="twinkle"/>
-        <circle cx="162" cy="48" r="2.5" fill="#fef08a" class="twinkle" style="animation-delay: 0.6s"/>
-        <circle cx="100" cy="24" r="3.5" fill="#fde047" class="twinkle" style="animation-delay: 1.1s"/>
-      </svg>
-
-      <!-- Call to Action Pill -->
-      <div class="mt-4 inline-flex items-center gap-2 bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-crimson-900 font-semibold text-sm sm:text-base px-8 py-3.5 rounded-full shadow-lg shadow-gold-500/30 group-hover:scale-105 transition-transform">
-        <span>Unwrap Your Gift</span>
-        <span class="text-lg">🎁</span>
+  <!-- Opening Gift Reveal -->
+  <section id="hero-screen">
+    <div class="hero-tag">A Little Christmas Surprise</div>
+    <h1 class="hero-title">For My Dudu</h1>
+    <p class="hero-sub">Tap the gift below to unwrap your holiday letter ✨</p>
+    <button class="gift-btn" id="open-gift-btn" aria-label="Open Gift">
+      <div class="gift-box">
+        <div class="gift-bow"></div>
+        <div class="gift-lid"></div>
       </div>
+      <span class="open-label">Unwrap Your Gift 🎁</span>
     </button>
-
-    <p class="mt-6 text-xs text-cream/50 tracking-wide">Tap the box to open</p>
   </section>
 
-  <!-- MAIN REVEALED CONTENT -->
-  <main id="main-content" class="hidden relative z-20 max-w-4xl mx-auto px-5 sm:px-8 pt-16 pb-20 space-y-14 sm:space-y-20">
-
-    <!-- Header Banner -->
-    <header class="text-center fade-in-up">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-gold-400/30 text-gold-300 text-xs sm:text-sm mb-4">
-        <span>🎄</span>
-        <span>Christmas 2026</span>
-        <span>•</span>
-        <span>Dedicated to Dudu</span>
-      </div>
-      <h2 class="font-script text-5xl sm:text-7xl gold-text mb-2 leading-tight">
-        Merry Christmas, Dudu
-      </h2>
-      <p class="font-serif italic text-lg sm:text-xl text-cream/85">
-        You are the best gift I could ever ask for.
-      </p>
+  <!-- Main Content -->
+  <main id="main-content">
+    <header class="header-banner">
+      <div class="script">Merry Christmas, Dudu!</div>
+      <p>Made with all my love, just for you 🎄❤️</p>
     </header>
 
-    <!-- 2. LOVE LETTER SECTION -->
-    <section class="glass-card rounded-3xl p-7 sm:p-12 relative overflow-hidden fade-in-up">
-      <div class="absolute -top-6 -right-6 text-7xl opacity-10 pointer-events-none">❄️</div>
-      <div class="absolute -bottom-6 -left-6 text-7xl opacity-10 pointer-events-none">✨</div>
+    <!-- Love Letter -->
+    <section class="section-card">
+      <h2 class="section-title">My Letter to You</h2>
+      <div class="letter-text">
+        <p>Dearest Dudu,</p>
+        <p>
+          As the lights twinkle and the year comes to an end, I just wanted to take a moment to remind you how much you mean to me. Having you in my life has truly been the greatest gift I could ever ask for.
+        </p>
+        <p>
+          Thank you for every laugh we’ve shared, every warm conversation, and the way you effortlessly make ordinary days feel so bright and special. You bring so much joy, kindness, and comfort into my world just by being yourself.
+        </p>
+        <p>
+          I can’t wait to make even more unforgettable memories with you in the New Year. Wishing you the coziest, happiest, and most magical Christmas ever, my favorite person.
+        </p>
+        <div class="letter-sign">Forever yours ❤️</div>
+      </div>
+    </section>
 
-      <div class="flex items-center gap-3 border-b border-gold-400/20 pb-5 mb-7">
-        <span class="text-3xl">💌</span>
-        <div>
-          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-gold-300">A Letter for You</h3>
-          <p class="text-xs text-cream/60 tracking-wider uppercase">From the bottom of my heart</p>
+    <!-- Sweet Notes Generator -->
+    <section class="section-card">
+      <h2 class="section-title">Reasons I Adore You</h2>
+      <div class="note-box">
+        <p id="love-note">“You somehow make every single day brighter just by smiling.”</p>
+      </div>
+      <div class="btn-center">
+        <button class="gold-btn" id="next-note-btn">Show Another Reason ✨</button>
+      </div>
+    </section>
+
+    <!-- Love Coupons -->
+    <section class="section-card">
+      <h2 class="section-title">Christmas Love Coupons</h2>
+      <p class="coupons-subtitle">Tap any coupons you want to claim, then press the button below to send them to me!</p>
+      <div class="coupons-grid">
+        <div class="coupon" data-code="#DUDU-01" data-title="Movie Night Your Way">
+          <div class="coupon-icon">🎬</div>
+          <h3>Movie Night Your Way</h3>
+          <p>You pick the movie, the snacks, and I handle the rest with zero complaints.</p>
+          <span class="coupon-code">#DUDU-01</span>
+        </div>
+        <div class="coupon" data-code="#DUDU-02" data-title="Homemade Dinner Date">
+          <div class="coupon-icon">🍝</div>
+          <h3>Homemade Dinner Date</h3>
+          <p>A cozy dinner cooked by me featuring your favorite meal and dessert.</p>
+          <span class="coupon-code">#DUDU-02</span>
+        </div>
+        <div class="coupon" data-code="#DUDU-03" data-title="Coffee & Dessert Walk">
+          <div class="coupon-icon">☕</div>
+          <h3>Coffee & Dessert Walk</h3>
+          <p>A sweet little outing for your favorite drink and treat, my treat.</p>
+          <span class="coupon-code">#DUDU-03</span>
+        </div>
+        <div class="coupon" data-code="#DUDU-04" data-title="Ultimate Relax Pass">
+          <div class="coupon-icon">💆‍♀️</div>
+          <h3>Ultimate Relax Pass</h3>
+          <p>A stress-free evening where you relax and let me take care of everything.</p>
+          <span class="coupon-code">#DUDU-04</span>
+        </div>
+        <div class="coupon" data-code="#DUDU-05" data-title="Surprise Date Night">
+          <div class="coupon-icon">🌟</div>
+          <h3>Surprise Date Night</h3>
+          <p>I plan an entire fun date from start to finish — you just show up.</p>
+          <span class="coupon-code">#DUDU-05</span>
+        </div>
+        <div class="coupon" data-code="#DUDU-06" data-title="Unlimited Hugs">
+          <div class="coupon-icon">🤗</div>
+          <h3>Unlimited Hugs</h3>
+          <p>Valid forever, anytime, anywhere — no expiration date ever.</p>
+          <span class="coupon-code">#DUDU-06</span>
         </div>
       </div>
 
-      <div class="space-y-5 font-serif text-base sm:text-lg leading-relaxed text-cream/95">
-        <p class="text-xl sm:text-2xl font-semibold text-gold-200">
-          My dearest Dudu,
-        </p>
-        <p>
-          Merry Christmas, love. As the year comes to a close, I find myself thinking about how lucky I am to have you in my life. Truly, having you by my side is the greatest gift I could ever ask for—this Christmas and every single day.
-        </p>
-        <p>
-          Thank you for your warmth, your laughter, and the quiet magic you bring into ordinary moments. You have a way of making every day brighter just by being yourself, and I am endlessly grateful for every memory we have shared this year.
-        </p>
-        <p>
-          I cannot wait for all the adventures, cozy nights, and unforgettable memories waiting for us in the New Year. May your holidays be filled with peace, joy, and everything your heart desires.
-        </p>
-        <div class="pt-4">
-          <p class="italic text-gold-300 text-lg sm:text-xl">Always yours,</p>
-          <p class="font-script text-4xl text-gold-200 mt-1">With all my love ❤️</p>
-        </div>
+      <div class="confirm-wrapper">
+        <button class="gold-btn" id="send-coupons-btn">Confirm My Coupons 🎄</button>
+        <p id="status-msg"></p>
       </div>
     </section>
 
-    <!-- 3. INTERACTIVE LOVE COUPONS SECTION -->
-    <section class="fade-in-up space-y-7">
-      <div class="text-center">
-        <span class="text-xs uppercase tracking-[0.22em] text-gold-400/90 font-medium">Redeemable Anytime</span>
-        <h3 class="font-serif text-3xl sm:text-4xl font-bold gold-text mt-1">
-          Christmas Love Coupons
-        </h3>
-        <p class="text-sm text-cream/70 mt-2 max-w-md mx-auto">
-          Tap any coupon below to claim it. Each one is good whenever you say the word.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-        <!-- Coupon 1 -->
-        <button
-          onclick="toggleCoupon(this)"
-          class="coupon-card glass-card rounded-2xl p-6 text-left relative overflow-hidden cursor-pointer group hover:border-gold-400/60 flex flex-col justify-between min-h-[200px]"
-        >
-          <div>
-            <span class="text-3xl block mb-3">🍽️</span>
-            <h4 class="font-serif font-bold text-lg text-cream leading-snug">One Homemade Dinner of Your Choice</h4>
-            <p class="text-xs text-cream/65 mt-2 leading-relaxed">You pick the menu, I handle all the cooking and cleanup.</p>
-          </div>
-          <div class="stamp-badge absolute top-4 right-4 inline-flex items-center gap-1 border-2 border-gold-400 bg-crimson-900/95 text-gold-200 font-bold text-[11px] px-2.5 py-1 rounded-lg shadow-lg uppercase tracking-wider">
-            <svg class="check-icon w-3.5 h-3.5 text-gold-300" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-            </svg>
-            <span>Claimed!</span>
-          </div>
-          <div class="mt-5 pt-3 border-t border-dashed border-gold-400/25 flex items-center justify-between text-xs text-gold-300/85">
-            <span class="coupon-status">Tap to redeem</span>
-            <span class="font-mono opacity-80">#DUDU-01</span>
-          </div>
-        </button>
-
-        <!-- Coupon 2 -->
-        <button
-          onclick="toggleCoupon(this)"
-          class="coupon-card glass-card rounded-2xl p-6 text-left relative overflow-hidden cursor-pointer group hover:border-gold-400/60 flex flex-col justify-between min-h-[200px]"
-        >
-          <div>
-            <span class="text-3xl block mb-3">🎬</span>
-            <h4 class="font-serif font-bold text-lg text-cream leading-snug">Cozy Movie Night (You Pick the Movie)</h4>
-            <p class="text-xs text-cream/65 mt-2 leading-relaxed">Blankets, snacks, popcorn, and zero complaints about the film.</p>
-          </div>
-          <div class="stamp-badge absolute top-4 right-4 inline-flex items-center gap-1 border-2 border-gold-400 bg-crimson-900/95 text-gold-200 font-bold text-[11px] px-2.5 py-1 rounded-lg shadow-lg uppercase tracking-wider">
-            <svg class="check-icon w-3.5 h-3.5 text-gold-300" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-            </svg>
-            <span>Claimed!</span>
-          </div>
-          <div class="mt-5 pt-3 border-t border-dashed border-gold-400/25 flex items-center justify-between text-xs text-gold-300/85">
-            <span class="coupon-status">Tap to redeem</span>
-            <span class="font-mono opacity-80">#DUDU-02</span>
-          </div>
-        </button>
-
-        <!-- Coupon 3 -->
-        <button
-          onclick="toggleCoupon(this)"
-          class="coupon-card glass-card rounded-2xl p-6 text-left relative overflow-hidden cursor-pointer group hover:border-gold-400/60 flex flex-col justify-between min-h-[200px]"
-        >
-          <div>
-            <span class="text-3xl block mb-3">☕</span>
-            <h4 class="font-serif font-bold text-lg text-cream leading-snug">Coffee & Dessert Date on Me</h4>
-            <p class="text-xs text-cream/65 mt-2 leading-relaxed">Your favorite café, your favorite treat, and uninterrupted time together.</p>
-          </div>
-          <div class="stamp-badge absolute top-4 right-4 inline-flex items-center gap-1 border-2 border-gold-400 bg-crimson-900/95 text-gold-200 font-bold text-[11px] px-2.5 py-1 rounded-lg shadow-lg uppercase tracking-wider">
-            <svg class="check-icon w-3.5 h-3.5 text-gold-300" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-            </svg>
-            <span>Claimed!</span>
-          </div>
-          <div class="mt-5 pt-3 border-t border-dashed border-gold-400/25 flex items-center justify-between text-xs text-gold-300/85">
-            <span class="coupon-status">Tap to redeem</span>
-            <span class="font-mono opacity-80">#DUDU-03</span>
-          </div>
-        </button>
-
-        <!-- Coupon 4 -->
-        <button
-          onclick="toggleCoupon(this)"
-          class="coupon-card glass-card rounded-2xl p-6 text-left relative overflow-hidden cursor-pointer group hover:border-gold-400/60 flex flex-col justify-between min-h-[200px]"
-        >
-          <div>
-            <span class="text-3xl block mb-3">✨</span>
-            <h4 class="font-serif font-bold text-lg text-cream leading-snug">One Free Full-Day Outing / Adventure</h4>
-            <p class="text-xs text-cream/65 mt-2 leading-relaxed">A full day dedicated to wherever you want to go and whatever you want to do.</p>
-          </div>
-          <div class="stamp-badge absolute top-4 right-4 inline-flex items-center gap-1 border-2 border-gold-400 bg-crimson-900/95 text-gold-200 font-bold text-[11px] px-2.5 py-1 rounded-lg shadow-lg uppercase tracking-wider">
-            <svg class="check-icon w-3.5 h-3.5 text-gold-300" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-            </svg>
-            <span>Claimed!</span>
-          </div>
-          <div class="mt-5 pt-3 border-t border-dashed border-gold-400/25 flex items-center justify-between text-xs text-gold-300/85">
-            <span class="coupon-status">Tap to redeem</span>
-            <span class="font-mono opacity-80">#DUDU-04</span>
-          </div>
-        </button>
-
-        <!-- Coupon 5 -->
-        <button
-          onclick="toggleCoupon(this)"
-          class="coupon-card glass-card rounded-2xl p-6 text-left relative overflow-hidden cursor-pointer group hover:border-gold-400/60 flex flex-col justify-between min-h-[200px]"
-        >
-          <div>
-            <span class="text-3xl block mb-3">💆‍♀️</span>
-            <h4 class="font-serif font-bold text-lg text-cream leading-snug">Relaxing Back Rub & Zero-Chore Evening</h4>
-            <p class="text-xs text-cream/65 mt-2 leading-relaxed">Put your feet up—I will take care of everything tonight.</p>
-          </div>
-          <div class="stamp-badge absolute top-4 right-4 inline-flex items-center gap-1 border-2 border-gold-400 bg-crimson-900/95 text-gold-200 font-bold text-[11px] px-2.5 py-1 rounded-lg shadow-lg uppercase tracking-wider">
-            <svg class="check-icon w-3.5 h-3.5 text-gold-300" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-            </svg>
-            <span>Claimed!</span>
-          </div>
-          <div class="mt-5 pt-3 border-t border-dashed border-gold-400/25 flex items-center justify-between text-xs text-gold-300/85">
-            <span class="coupon-status">Tap to redeem</span>
-            <span class="font-mono opacity-80">#DUDU-05</span>
-          </div>
-        </button>
-
-        <!-- Coupon 6 -->
-        <button
-          onclick="toggleCoupon(this)"
-          class="coupon-card glass-card rounded-2xl p-6 text-left relative overflow-hidden cursor-pointer group hover:border-gold-400/60 flex flex-col justify-between min-h-[200px]"
-        >
-          <div>
-            <span class="text-3xl block mb-3">🤍</span>
-            <h4 class="font-serif font-bold text-lg text-cream leading-snug">Unlimited Warm Hugs & Instant Forgiveness</h4>
-            <p class="text-xs text-cream/65 mt-2 leading-relaxed">Valid anytime, anywhere, with no expiration date.</p>
-          </div>
-          <div class="stamp-badge absolute top-4 right-4 inline-flex items-center gap-1 border-2 border-gold-400 bg-crimson-900/95 text-gold-200 font-bold text-[11px] px-2.5 py-1 rounded-lg shadow-lg uppercase tracking-wider">
-            <svg class="check-icon w-3.5 h-3.5 text-gold-300" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-            </svg>
-            <span>Claimed!</span>
-          </div>
-          <div class="mt-5 pt-3 border-t border-dashed border-gold-400/25 flex items-center justify-between text-xs text-gold-300/85">
-            <span class="coupon-status">Tap to redeem</span>
-            <span class="font-mono opacity-80">#DUDU-06</span>
-          </div>
-        </button>
-      </div>
-    </section>
-
-    <!-- 4. SWEET NOTES / REASONS I LOVE YOU GENERATOR -->
-    <section class="glass-card rounded-3xl p-7 sm:p-12 text-center fade-in-up">
-      <div class="text-4xl mb-3">✨</div>
-      <h3 class="font-serif text-3xl sm:text-4xl font-bold gold-text mb-2">
-        Reasons I Love You
-      </h3>
-      <p class="text-xs sm:text-sm text-cream/70 mb-7">
-        Press the button below whenever you want a sweet reminder.
-      </p>
-
-      <!-- Sweet Note Display Box -->
-      <div class="min-h-[120px] flex items-center justify-center bg-black/25 border border-gold-400/25 rounded-2xl p-6 sm:p-8 mb-7">
-        <p id="reason-text" class="font-serif italic text-lg sm:text-2xl text-cream leading-relaxed">
-          Tap the button to open your first sweet note... 💌
-        </p>
-      </div>
-
-      <button
-        onclick="showSweetNote()"
-        class="inline-flex items-center gap-2 bg-gradient-to-r from-crimson-700 via-crimson-800 to-crimson-700 border border-gold-400/55 hover:border-gold-300 text-gold-200 font-semibold text-sm sm:text-base px-9 py-3.5 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer"
-      >
-        <span>Open a Sweet Note</span>
-        <span>❤️</span>
-      </button>
-      <p id="reason-counter" class="text-xs text-cream/50 mt-4"></p>
-    </section>
-
-    <!-- 5. FESTIVE FOOTER -->
-    <footer class="text-center pt-8 pb-6 border-t border-gold-400/20 fade-in-up">
-      <p class="font-script text-4xl sm:text-5xl text-gold-300 mb-2">
-        Wishing you a magical New Year
-      </p>
-      <p class="text-sm text-cream/70 tracking-wide">
-        Made with love for Dudu — Christmas 2026
-      </p>
+    <footer>
+      Crafted with <span>♥</span> for Dudu • Christmas 2026
     </footer>
   </main>
 
   <script>
-    /* ================================
-       1. FALLING SNOW ANIMATION
-       ================================ */
-    const snowCanvas = document.getElementById('snow-canvas');
-    const snowCtx = snowCanvas.getContext('2d');
-    let snowflakes = [];
+    // Your Google Apps Script Web App URL
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz1AsMqQG1q65_kgQwiUmDdWSdg6C-CutNPXbd-tByKAXlQnKGbRkqgjtbwlfITj0Tjhw/exec";
 
-    function resizeSnow() {
-      snowCanvas.width = window.innerWidth;
-      snowCanvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeSnow);
-    resizeSnow();
+    // Open Gift Reveal
+    const openBtn = document.getElementById("open-gift-btn");
+    const heroScreen = document.getElementById("hero-screen");
+    const mainContent = document.getElementById("main-content");
 
-    function createSnowflakes(count = 75) {
-      snowflakes = [];
-      for (let i = 0; i < count; i++) {
-        snowflakes.push({
-          x: Math.random() * snowCanvas.width,
-          y: Math.random() * snowCanvas.height,
-          radius: Math.random() * 2.8 + 0.8,
-          speedY: Math.random() * 0.9 + 0.35,
-          speedX: (Math.random() - 0.5) * 0.4,
-          opacity: Math.random() * 0.65 + 0.25,
-        });
+    openBtn.addEventListener("click", () => {
+      heroScreen.classList.add("hidden");
+      mainContent.classList.add("visible");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Sweet Notes Generator
+    const notes = [
+      "“You somehow make every single day brighter just by smiling.”",
+      "“I love how safe, happy, and understood I feel whenever I’m with you.”",
+      "“Your laugh is genuinely my favorite sound in the entire world.”",
+      "“You turn the smallest, quietest moments into my favorite memories.”",
+      "“I’m endlessly proud of the amazing person you are, Dudu.”",
+      "“Even on my busiest days, thinking of you brings instant peace.”",
+      "“Every song sounds a little sweeter when it reminds me of you.”",
+      "“You are the best thing that happened to me this year — and every year.”"
+    ];
+
+    let noteIndex = 0;
+    const noteEl = document.getElementById("love-note");
+    const nextNoteBtn = document.getElementById("next-note-btn");
+
+    nextNoteBtn.addEventListener("click", () => {
+      noteEl.style.opacity = 0;
+      setTimeout(() => {
+        noteIndex = (noteIndex + 1) % notes.length;
+        noteEl.textContent = notes[noteIndex];
+        noteEl.style.opacity = 1;
+      }, 220);
+    });
+
+    // Interactive Coupons
+    document.querySelectorAll(".coupon").forEach((coupon) => {
+      coupon.addEventListener("click", () => {
+        const badge = coupon.querySelector(".coupon-code");
+        const isRedeemed = coupon.classList.toggle("redeemed");
+        badge.textContent = isRedeemed ? "Selected ✓" : coupon.dataset.code;
+      });
+    });
+
+    // Send Selected Coupons to Google Sheets
+    const sendBtn = document.getElementById("send-coupons-btn");
+    const statusMsg = document.getElementById("status-msg");
+
+    sendBtn.addEventListener("click", async () => {
+      const selected = Array.from(document.querySelectorAll(".coupon.redeemed"))
+        .map((el) => `${el.dataset.code} (${el.dataset.title})`);
+
+      if (selected.length === 0) {
+        statusMsg.textContent = "Please tap at least one coupon first! ✨";
+        return;
       }
-    }
-    createSnowflakes();
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = "Sending...";
+      statusMsg.textContent = "";
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ coupons: selected.join(", ") })
+        });
+
+        sendBtn.textContent = "Sent! ❤️";
+        statusMsg.textContent = "Your coupons have been saved — I can’t wait to spoil you, Dudu! 🎄";
+      } catch (err) {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Confirm My Coupons 🎄";
+        statusMsg.textContent = "Oops, something went wrong. Please try again!";
+      }
+    });
+
+    // Falling Snow Canvas
+    const canvas = document.getElementById("snow-canvas");
+    const ctx = canvas.getContext("2d");
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const flakes = Array.from({ length: 90 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 3 + 1,
+      d: Math.random() * 1.2 + 0.5,
+      vx: Math.random() * 0.6 - 0.3
+    }));
 
     function drawSnow() {
-      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-      for (const f of snowflakes) {
-        snowCtx.beginPath();
-        snowCtx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-        snowCtx.fillStyle = `rgba(255, 250, 235, ${f.opacity})`;
-        snowCtx.fill();
-
-        f.y += f.speedY;
-        f.x += f.speedX + Math.sin(f.y * 0.01) * 0.25;
-
-        if (f.y > snowCanvas.height + 5) {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "rgba(255, 250, 240, 0.75)";
+      ctx.beginPath();
+      for (const f of flakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      }
+      ctx.fill();
+      for (const f of flakes) {
+        f.y += f.d;
+        f.x += f.vx;
+        if (f.y > height) {
           f.y = -5;
-          f.x = Math.random() * snowCanvas.width;
+          f.x = Math.random() * width;
         }
-        if (f.x > snowCanvas.width + 5) f.x = -5;
-        if (f.x < -5) f.x = snowCanvas.width + 5;
+        if (f.x > width) f.x = 0;
+        if (f.x < 0) f.x = width;
       }
       requestAnimationFrame(drawSnow);
     }
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
     drawSnow();
-
-    /* ================================
-       2. CONFETTI / SPARKLE BURST
-       ================================ */
-    const confettiCanvas = document.getElementById('confetti-canvas');
-    const confettiCtx = confettiCanvas.getContext('2d');
-    let confettiPieces = [];
-    let confettiAnimating = false;
-
-    function resizeConfetti() {
-      confettiCanvas.width = window.innerWidth;
-      confettiCanvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeConfetti);
-    resizeConfetti();
-
-    function launchConfetti(originX = window.innerWidth / 2, originY = window.innerHeight / 2, count = 120) {
-      const colors = ['#fef08a', '#d4af37', '#e5c158', '#fca5a5', '#9e1b32', '#ffffff', '#10b981'];
-      for (let i = 0; i < count; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const velocity = Math.random() * 11 + 4;
-        confettiPieces.push({
-          x: originX,
-          y: originY,
-          vx: Math.cos(angle) * velocity,
-          vy: Math.sin(angle) * velocity - 4,
-          size: Math.random() * 7 + 4,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          rotation: Math.random() * 360,
-          rotSpeed: (Math.random() - 0.5) * 12,
-          gravity: 0.24,
-          life: 1,
-        });
-      }
-      if (!confettiAnimating) {
-        confettiAnimating = true;
-        animateConfetti();
-      }
-    }
-
-    function animateConfetti() {
-      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-      confettiPieces = confettiPieces.filter(p => p.life > 0.02);
-
-      for (const p of confettiPieces) {
-        p.vy += p.gravity;
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vx *= 0.99;
-        p.rotation += p.rotSpeed;
-        p.life -= 0.011;
-
-        confettiCtx.save();
-        confettiCtx.translate(p.x, p.y);
-        confettiCtx.rotate((p.rotation * Math.PI) / 180);
-        confettiCtx.globalAlpha = Math.max(0, p.life);
-        confettiCtx.fillStyle = p.color;
-        confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
-        confettiCtx.restore();
-      }
-
-      if (confettiPieces.length > 0) {
-        requestAnimationFrame(animateConfetti);
-      } else {
-        confettiAnimating = false;
-        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-      }
-    }
-
-    /* ================================
-       3. OPEN GIFT REVEAL
-       ================================ */
-    function openGift() {
-      const btn = document.getElementById('open-gift-btn');
-      const rect = btn.getBoundingClientRect();
-      launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 140);
-
-      const hero = document.getElementById('hero-screen');
-      hero.style.opacity = '0';
-      hero.style.transform = 'scale(0.95)';
-
-      setTimeout(() => {
-        hero.classList.add('hidden');
-        const main = document.getElementById('main-content');
-        main.classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-
-        const items = main.querySelectorAll('.fade-in-up');
-        items.forEach((el, idx) => {
-          setTimeout(() => el.classList.add('visible'), idx * 180 + 80);
-        });
-      }, 600);
-    }
-
-    /* ================================
-       4. INTERACTIVE LOVE COUPONS
-       ================================ */
-    function toggleCoupon(card) {
-      card.classList.toggle('redeemed');
-      const status = card.querySelector('.coupon-status');
-      if (card.classList.contains('redeemed')) {
-        status.textContent = 'Redeemed! (Tap to undo)';
-        const rect = card.getBoundingClientRect();
-        launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 42);
-      } else {
-        status.textContent = 'Tap to redeem';
-      }
-    }
-
-    /* ================================
-       5. SWEET NOTES GENERATOR
-       ================================ */
-    const sweetNotes = [
-      'Your laugh is honestly my favorite sound in the entire world.',
-      'You notice the little details that everyone else overlooks.',
-      'Every ordinary day feels warmer and brighter just because you are in it.',
-      'You have the kindest heart and the most genuine soul.',
-      'Talking to you is always the best part of my day.',
-      'You inspire me to be a better person without even trying.',
-      'You make even the simplest moments feel like unforgettable memories.',
-      'Because you are simply Dudu—and there is nobody else like you. ❤️',
-    ];
-    let lastNoteIndex = -1;
-
-    function showSweetNote() {
-      let nextIndex;
-      do {
-        nextIndex = Math.floor(Math.random() * sweetNotes.length);
-      } while (nextIndex === lastNoteIndex && sweetNotes.length > 1);
-      lastNoteIndex = nextIndex;
-
-      const el = document.getElementById('reason-text');
-      const counter = document.getElementById('reason-counter');
-
-      el.classList.remove('note-pop');
-      void el.offsetWidth; // restart CSS animation
-      el.textContent = sweetNotes[nextIndex];
-      el.classList.add('note-pop');
-
-      counter.textContent = `Sweet Note #${nextIndex + 1} of ${sweetNotes.length}`;
-    }
   </script>
 </body>
 </html>
